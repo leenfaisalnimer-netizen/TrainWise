@@ -1,0 +1,29 @@
+﻿@model TrainWise.Models.Course
+@{
+    ViewData["Title"] = "Course Details";
+}
+
+<h1 class="h3">@Model.Title</h1>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Description)</dt>
+    <dd class="col-sm-9">@Model.Description</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Credits)</dt>
+    <dd class="col-sm-9">@Model.Credits</dd>
+    <dt class="col-sm-3">Department</dt>
+    <dd class="col-sm-9">@Model.Department?.Name</dd>
+    <dt class="col-sm-3">Instructors</dt>
+    <dd class="col-sm-9">
+        @if (Model.Instructors.Any())
+        {
+            @string.Join(", ", Model.Instructors.Select(i => i.FullName))
+        }
+        else
+        {
+            <span class="text-muted">None assigned</span>
+        }
+    </dd>
+</dl>
+
+<a asp-action="Index" class="btn btn-secondary">Back</a>

@@ -1,0 +1,37 @@
+﻿@model TrainWise.Models.ViewModels.RecordMarkViewModel
+@{
+    ViewData["Title"] = "Record Mark";
+}
+
+<h1 class="h3">Record / Update Mark</h1>
+<dl class="row">
+    <dt class="col-sm-3">Student</dt>
+    <dd class="col-sm-9">@Model.StudentName</dd>
+    <dt class="col-sm-3">Course</dt>
+    <dd class="col-sm-9">@Model.CourseTitle</dd>
+</dl>
+<hr />
+
+<div class="col-md-4">
+    <form asp-action="RecordMark" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="EnrollmentId" />
+        <input type="hidden" asp-for="CourseId" />
+        <input type="hidden" asp-for="StudentName" />
+        <input type="hidden" asp-for="CourseTitle" />
+
+        <div class="mb-3">
+            <label asp-for="Mark" class="form-label"></label>
+            <input asp-for="Mark" class="form-control" />
+            <span asp-validation-for="Mark" class="text-danger"></span>
+            <div class="form-text">The letter grade is calculated automatically from the mark.</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Mark</button>
+        <a asp-action="CourseStudents" asp-route-courseId="@Model.CourseId" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

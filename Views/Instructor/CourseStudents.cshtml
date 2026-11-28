@@ -1,0 +1,50 @@
+﻿@using TrainWise.Helpers
+@model IEnumerable<TrainWise.Models.Enrollment>
+@{
+    ViewData["Title"] = "Course Students";
+    var courseTitle = ViewData["CourseTitle"] as string;
+    var courseId = (int)ViewData["CourseId"];
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h3 mb-0">Enrolled Students</h1>
+        <small class="text-muted">@courseTitle</small>
+    </div>
+    <a asp-action="AddStudent" asp-route-courseId="@courseId" class="btn btn-success">+ Add Student</a>
+</div>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No students enrolled yet.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Enrolled On</th>
+                <th>Mark</th>
+                <th>Grade</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var e in Model)
+            {
+                <tr>
+                    <td>@e.StudentProfile?.FullName</td>
+                    <td>@e.EnrollmentDate.ToShortDateString()</td>
+                    <td>@(e.Mark?.ToString() ?? "-")</td>
+                    <td>@GradeHelper.ToLetterGrade(e.Mark)</td>
+                    <td class="text-end">
+                        <a asp-action="RecordMark" asp-route-id="@e.Id" class="btn btn-sm btn-outline-primary">Record / Update Mark</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-action="MyCourses" class="btn btn-secondary">Back to My Courses</a>

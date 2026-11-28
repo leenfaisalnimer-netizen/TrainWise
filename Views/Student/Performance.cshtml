@@ -1,0 +1,81 @@
+﻿@using TrainWise.Helpers
+@model TrainWise.Models.ViewModels.StudentDashboardViewModel
+@{
+    ViewData["Title"] = "Performance Summary";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h3 mb-0">Performance Summary</h1>
+        <small class="text-muted">@Model.StudentName</small>
+    </div>
+    <a asp-action="MyCourses" class="btn btn-outline-secondary">Back to My Courses</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Total Courses</h6>
+                <p class="h3 mb-0">@Model.TotalCourses</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Graded Courses</h6>
+                <p class="h3 mb-0">@Model.GradedCourses</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h6 class="text-muted">GPA (4.0 scale)</h6>
+                <p class="h3 mb-0">@Model.Gpa</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Standing</h6>
+                <p class="h5 mb-0">@Model.Standing</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 class="h5 mb-3">Grade Breakdown</h2>
+
+@if (!Model.Enrollments.Any())
+{
+    <div class="alert alert-info">No enrollments to summarize yet.</div>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Course</th>
+                <th>Mark</th>
+                <th>Grade</th>
+                <th>GPA Points</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var e in Model.Enrollments)
+            {
+                <tr>
+                    <td>@e.Course?.Title</td>
+                    <td>@(e.Mark?.ToString() ?? "-")</td>
+                    <td>@GradeHelper.ToLetterGrade(e.Mark)</td>
+                    <td>
+                        @(e.Mark != null ? GradeHelper.ToGpaPoints(e.Grade).ToString("0.0") : "-")
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

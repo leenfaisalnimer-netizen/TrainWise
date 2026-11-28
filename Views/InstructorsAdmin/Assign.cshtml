@@ -1,0 +1,32 @@
+﻿@model TrainWise.Models.ViewModels.AssignInstructorsViewModel
+@{
+    ViewData["Title"] = "Assign Instructors";
+}
+
+<h1 class="h3">Assign Instructors</h1>
+<p class="text-muted">Course: <strong>@Model.CourseTitle</strong></p>
+<hr />
+
+<form asp-action="Assign" method="post">
+    <input type="hidden" asp-for="CourseId" />
+    <input type="hidden" asp-for="CourseTitle" />
+
+    @if (!Model.Instructors.Any())
+    {
+        <p class="text-muted">No instructors exist yet. Create one first.</p>
+    }
+    else
+    {
+        @for (int i = 0; i < Model.Instructors.Count; i++)
+        {
+            <input type="hidden" asp-for="Instructors[i].InstructorProfileId" />
+            <input type="hidden" asp-for="Instructors[i].FullName" />
+            <div class="form-check">
+                <input asp-for="Instructors[i].IsAssigned" class="form-check-input" />
+                <label class="form-check-label">@Model.Instructors[i].FullName</label>
+            </div>
+        }
+        <button type="submit" class="btn btn-primary mt-3">Save Assignments</button>
+    }
+    <a asp-controller="Courses" asp-action="Index" class="btn btn-secondary mt-3">Cancel</a>
+</form>

@@ -1,0 +1,21 @@
+﻿@model TrainWise.Models.Department
+@{
+    ViewData["Title"] = "Delete Department";
+}
+
+<h1 class="h3 text-danger">Delete Department</h1>
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<p>Are you sure you want to delete <strong>@Model.Name</strong>?</p>
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Name)</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+    <dt class="col-sm-3">Courses</dt>
+    <dd class="col-sm-9">@Model.Courses.Count</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

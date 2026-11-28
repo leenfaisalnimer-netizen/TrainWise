@@ -1,0 +1,72 @@
+﻿@page
+@model TrainWise.Areas.Identity.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Register";
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+
+                    <h1 class="h3 mb-1">Register</h1>
+                    <p class="text-muted mb-4">Create a new account</p>
+
+                    <form method="post">
+                        @Html.AntiForgeryToken()
+
+                        @if (!ViewData.ModelState.IsValid)
+                        {
+                            <div class="alert alert-danger">
+                                <ul class="mb-0">
+                                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                                    {
+                                        <li>@error.ErrorMessage</li>
+                                    }
+                                </ul>
+                            </div>
+                        }
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Full Name</label>
+                            <input name="Input.FullName" value="@Model.Input?.FullName"
+                                   class="form-control" placeholder="Enter your full name" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Email</label>
+                            <input name="Input.Email" value="@Model.Input?.Email"
+                                   type="email" class="form-control"
+                                   placeholder="Enter your email address" autocomplete="username" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Password</label>
+                            <input name="Input.Password" type="password"
+                                   class="form-control" placeholder="Minimum 6 characters"
+                                   autocomplete="new-password" />
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Confirm Password</label>
+                            <input name="Input.ConfirmPassword" type="password"
+                                   class="form-control" placeholder="Re-enter your password"
+                                   autocomplete="new-password" />
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-2">Register</button>
+                    </form>
+
+                    <hr class="my-3" />
+                    <div class="text-center">
+                        Already have an account?
+                        <a asp-area="Identity" asp-page="/Account/Login">Login here</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Error";
+    var code = ViewData["Code"];
+}
+
+<div class="text-center py-5">
+    <h1 class="display-3">@code</h1>
+    <p class="lead">
+        @switch (code?.ToString())
+        {
+            case "404":
+                <text>The page you're looking for doesn't exist.</text>
+                break;
+            case "403":
+                <text>You don't have permission to access this page.</text>
+                break;
+            default:
+                <text>An error occurred.</text>
+                break;
+        }
+    </p>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary mt-3">Back to Home</a>
+</div>

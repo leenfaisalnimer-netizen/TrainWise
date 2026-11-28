@@ -1,0 +1,29 @@
+﻿@model TrainWise.Models.Department
+@{
+    ViewData["Title"] = "Department Details";
+}
+
+<h1 class="h3">@Model.Name</h1>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Name)</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+</dl>
+
+<h2 class="h5">Courses in this department</h2>
+@if (Model.Courses.Any())
+{
+    <ul>
+        @foreach (var c in Model.Courses)
+        {
+            <li>@c.Title (@c.Credits credits)</li>
+        }
+    </ul>
+}
+else
+{
+    <p class="text-muted">No courses yet.</p>
+}
+
+<a asp-action="Index" class="btn btn-secondary">Back</a>

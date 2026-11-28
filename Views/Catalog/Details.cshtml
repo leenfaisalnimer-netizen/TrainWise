@@ -1,0 +1,73 @@
+﻿@model TrainWise.Models.Course
+@{
+    ViewData["Title"] = "Course Details";
+}
+
+@* 
+    :
+    - Receives an object (Course) from the controller via the model
+    - Displays properties using Razor syntax (@Model.Title ...)
+    - Uses Tag Helpers (asp-controller, asp-action, asp-route-id)
+    - Uses BOTH ViewBag (InstructorCount) and ViewData (EnrolledCount)
+*@
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a asp-action="Index">Catalog</a>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page">@Model.Title</li>
+    </ol>
+</nav>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <!-- Razor: displaying model properties -->
+        <h1 class="h3">@Model.Title</h1>
+        <h6 class="text-muted mb-3">@Model.Department?.Name Department</h6>
+
+        <dl class="row">
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Description)</dt>
+            <dd class="col-sm-9">
+                @(string.IsNullOrEmpty(Model.Description) ? "No description provided." : Model.Description)
+            </dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Credits)</dt>
+            <dd class="col-sm-9">@Model.Credits</dd>
+
+            <!-- ViewBag usage -->
+            <dt class="col-sm-3">Instructors</dt>
+            <dd class="col-sm-9">@ViewBag.InstructorCount assigned</dd>
+
+            <!-- ViewData usage -->
+            <dt class="col-sm-3">Enrolled Students</dt>
+            <dd class="col-sm-9">@ViewData["EnrolledCount"] enrolled</dd>
+        </dl>
+
+        <h2 class="h6 mt-4">Teaching Staff</h2>
+        @if (Model.Instructors.Any())
+        {
+            <ul class="list-group list-group-flush mb-3">
+                @foreach (var instructor in Model.Instructors)
+                {
+                    <li class="list-group-item px-0">
+                        <strong>@instructor.FullName</strong>
+                        @if (!string.IsNullOrEmpty(instructor.Specialization))
+                        {
+                            <span class="text-muted"> — @instructor.Specialization</span>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <p class="text-muted">No instructors assigned yet.</p>
+        }
+
+        <!-- Tag Helpers on the action links -->
+        <a asp-controller="Catalog" asp-action="Index" class="btn btn-secondary">Back to Catalog</a>
+        <a asp-controller="Catalog" asp-action="Instructors" class="btn btn-outline-primary">View All Instructors</a>
+    </div>
+</div>

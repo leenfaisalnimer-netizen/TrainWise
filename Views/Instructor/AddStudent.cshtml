@@ -1,0 +1,31 @@
+﻿@model TrainWise.Models.ViewModels.AddStudentViewModel
+@{
+    ViewData["Title"] = "Add Student";
+}
+
+<h1 class="h3">Add Student to Course</h1>
+<p class="text-muted">Course: <strong>@Model.CourseTitle</strong></p>
+<hr />
+
+<div class="col-md-5">
+    <form asp-action="AddStudent" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <input type="hidden" asp-for="CourseId" />
+        <input type="hidden" asp-for="CourseTitle" />
+
+        <div class="mb-3">
+            <label asp-for="StudentProfileId" class="form-label"></label>
+            <select asp-for="StudentProfileId" class="form-select" asp-items="ViewBag.Students">
+                <option value="">-- Select Student --</option>
+            </select>
+            <span asp-validation-for="StudentProfileId" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Add Student</button>
+        <a asp-action="CourseStudents" asp-route-courseId="@Model.CourseId" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
